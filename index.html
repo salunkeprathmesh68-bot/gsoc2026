@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+
+        .emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: #ff6b6b;
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .yes-btn:hover {
+            background: #ff5252;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .no-btn {
+            background: #e0e0e0;
+            color: #333;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .no-btn:hover {
+            background: #d0d0d0;
+        }
+
+        .success-message {
+            display: none;
+            color: #ff6b6b;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .emoji {
+                font-size: 3rem;
+            }
+
+            p {
+                font-size: 1rem;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">💕</div>
+        <h1>Will You Be Mine?</h1>
+        <p>You mean the world to me. I'd love to spend special moments with you. Will you give me a chance?</p>
+        
+        <div class="button-group">
+            <button class="yes-btn" onclick="handleYes()">Yes! 🎉</button>
+            <button class="no-btn" onclick="handleNo()">No</button>
+        </div>
+        
+        <div class="success-message" id="successMsg">
+            ✨ You've made me the happiest! ✨
+        </div>
+    </div>
+
+    <script>
+        function handleYes() {
+            document.getElementById('successMsg').style.display = 'block';
+            document.querySelector('.button-group').style.display = 'none';
+            confetti();
+        }
+
+        function handleNo() {
+            alert('That\'s okay! Let\'s remain friends 😊');
+        }
+
+        function confetti() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.fontSize = '24px';
+                confetti.textContent = ['🎉', '💝', '⭐', '🌟'][Math.floor(Math.random() * 4)];
+                confetti.style.animation = 'fall 3s linear forwards';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }';
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
